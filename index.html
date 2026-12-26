@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Essay room</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071e3'/%3E%3Cpath d='M8 10h6M8 16h6M8 22h6M18 7v18' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="room">
+  <section id="mine" aria-label="Your essay">
+    <header>
+      <div class="name">
+        <input id="title" aria-label="Essay title" maxlength="80" placeholder="Untitled essay" autocomplete="off">
+        <div class="count"><span id="words">0</span> of <input id="limit" type="number" min="0" max="99999" inputmode="numeric" aria-label="Word limit"> words</div>
+      </div>
+      <div class="stat"><b id="wpm">0</b><span>WPM</span></div>
+      <div class="stat live"><b><i class="dot"></i><span id="liveName">Friend</span></b><span id="live">Not linked</span></div>
+      <button id="review" aria-pressed="false">Review</button>
+      <div id="bar"><i></i></div>
+    </header>
+    <div id="tools" role="toolbar" aria-label="Text tools">
+      <button data-cmd="bold" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+      <button data-cmd="italic" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+      <button data-cmd="underline" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+      <button data-cmd="h2" title="Heading" aria-label="Heading">H</button>
+      <button data-cmd="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list"><svg viewBox="0 0 20 20"><path d="M8 5h9M8 10h9M8 15h9M3.5 5h.01M3.5 10h.01M3.5 15h.01"/></svg></button>
+      <button data-cmd="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 20 20"><path d="M7 4 3 8l4 4M3 8h9a5 5 0 0 1 0 10H9"/></svg></button>
+      <button data-cmd="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 20 20"><path d="m13 4 4 4-4 4M17 8H8a5 5 0 0 0 0 10h3"/></svg></button>
+      <span class="gap"></span>
+      <select id="pick" aria-label="Switch essay"></select>
+      <button id="more" aria-haspopup="true" aria-expanded="false" aria-label="More">•••</button>
+      <div id="menu" hidden>
+        <button id="copyClaude">Copy for a Claude review</button>
+        <button id="alerts">Turn on pop-up alerts</button>
+        <button id="del" class="red">Delete this essay</button>
+      </div>
+    </div>
+    <div class="scroll">
+      <article id="page" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Write your essay" data-empty="Start writing…" spellcheck="true"></article>
+      <section id="notes" hidden><h2>Comments</h2><div></div></section>
+    </div>
+  </section>
+
+  <button id="fold" aria-expanded="true" aria-controls="theirs" aria-label="Hide your friend’s side"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+
+  <section id="theirs" aria-label="Your friend’s essay">
+    <header>
+      <div class="name"><strong id="tTitle">Not linked yet</strong><div class="count" id="tCount">Use a code to link up</div></div>
+      <button id="whip" hidden><svg viewBox="0 0 24 24"><path d="m3 21 6-6M8 16C14 10 5 5 12 3s11 5 7 9-6 0-3-2"/></svg>Whip</button>
+      <button id="tReview" hidden></button>
+    </header>
+    <div class="scroll">
+      <div id="linkUp">
+        <h1>Write together</h1>
+        <label>Your name<input id="me" maxlength="20" autocomplete="off" placeholder="So your friend knows it’s you"></label>
+        <div class="code"><span>Your code</span><output id="code">········</output>
+          <div><button id="copyCode">Copy code</button><button id="copyLink">Copy link</button></div></div>
+        <form id="join"><label>Or enter your friend’s code<input id="their" maxlength="12" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="XXXX-XXXX"></label><button class="go">Link</button></form>
+        <p id="say" role="status"></p>
+        <p class="dim">Your essays are saved only in this browser. Your friend sees the one you have open while you’re linked. Anyone with your code can link, so only share it with them.</p>
+      </div>
+      <article id="tPage" hidden data-empty="Nothing written yet"></article>
+      <section id="tNotes" hidden><h2>Comments</h2><div></div></section>
+    </div>
+    <form id="comment" hidden>
+      <div id="quote" hidden><q></q><button type="button" aria-label="Remove the quote">×</button></div>
+      <input id="cText" maxlength="1000" autocomplete="off" aria-label="Leave a comment" placeholder="Leave a comment"><button class="go">Send</button>
+      <button type="button" id="unlink">Unlink</button>
+    </form>
+  </section>
+  <div id="strip"><i class="dot"></i><span id="sBell" hidden>Review</span></div>
+</main>
+<div id="crack" hidden aria-hidden="true"><canvas></canvas><strong>LOCK IN</strong></div>
+<div id="toast" role="status"></div>
+<script src="link.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
