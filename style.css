@@ -42,10 +42,11 @@ header{position:relative;flex:none;display:flex;align-items:center;gap:clamp(10p
 #menu button{background:none;border-radius:9px;text-align:left;font-weight:400;min-height:42px}
 #menu button:hover{background:var(--soft);filter:none}
 .scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;display:flex;flex-direction:column}
-article{flex:1 0 auto;width:100%;max-width:720px;margin:0 auto;padding:clamp(24px,4vw,52px) clamp(20px,4vw,48px) 80px;font-size:18px;line-height:1.65;outline:0;overflow-wrap:anywhere}
+article{flex:1 0 auto;width:100%;padding:24px 24px 80px;font-size:18px;line-height:1.65;outline:0;overflow-wrap:anywhere}
+@media(min-width:761px){#page{padding-right:46px}} /* clear of the arrow */
 article p,article div{margin:0 0 .8em}article h1,article h2,article h3{font-size:24px;line-height:1.25;letter-spacing:-.015em;margin:1em 0 .4em}article ul,article ol{margin:0 0 .8em;padding-left:1.4em}
 article.empty::before{content:attr(data-empty);color:var(--dim);float:left;height:0;pointer-events:none}
-#notes,#tNotes{width:100%;max-width:720px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 40px}
+#notes,#tNotes{width:100%;padding:0 24px 40px}
 #notes h2,#tNotes h2{font-size:17px;margin-bottom:10px}
 .note{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:8px;overflow-wrap:anywhere}
 .note>div{flex:1}.note q{display:block;color:var(--dim)}
